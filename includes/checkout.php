@@ -62,7 +62,7 @@ function pmprodon_pmpro_checkout_after_user_fields() {
 				</legend>
 				<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_fields' ) ); ?>">
 					<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_field pmpro_form_field-donation', 'pmpro_form_field-donation' ) ); ?>">
-						<label for="donation" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e( 'Donation Amount', 'pmpro-donations' ); ?></label>
+						<label for="<?php echo empty( $dropdown_prices ) ? 'donation' : 'donation_dropdown'; ?>" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e( 'Donation Amount', 'pmpro-donations' ); ?></label>
 							<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_fields-inline' ) ); ?>">
 							<?php
 							// check for dropdown
@@ -99,7 +99,7 @@ function pmprodon_pmpro_checkout_after_user_fields() {
 							}
 							?>
 							<span id="pmprodon_donation_input" <?php if ( ! empty( $pmprodon_allow_other ) && ( empty( $_REQUEST['donation_dropdown'] ) || $_REQUEST['donation_dropdown'] != 'other' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only: decides whether to show the Other amount input. ?>style="display: none;"<?php } ?>>
-								<?php echo esc_html( $pmpro_currency_symbol ); ?> <input class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_input pmpro_form_input-text pmpro_alter_price' ) ); ?>" autocomplete="off" type="text" id="donation" name="donation" size="10" value="<?php echo esc_attr( $donation ); ?>" <?php if ( $pmpro_review ) { ?>disabled="disabled"<?php } ?> />
+								<?php echo esc_html( $pmpro_currency_symbol ); ?> <input class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_input pmpro_form_input-text pmpro_alter_price' ) ); ?>" autocomplete="off" type="text" id="donation" name="donation" size="10" value="<?php echo esc_attr( $donation ); ?>" <?php if ( ! empty( $dropdown_prices ) ) { ?>aria-label="<?php esc_attr_e( 'Other Donation Amount', 'pmpro-donations' ); ?>" <?php } ?><?php if ( $pmpro_review ) { ?>disabled="disabled"<?php } ?> />
 								<?php if ( $pmpro_review ) { ?>
 									<input type="hidden" name="donation" value="<?php echo esc_attr( $donation ); ?>" />
 								<?php } ?>
