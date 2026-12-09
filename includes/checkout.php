@@ -62,7 +62,7 @@ function pmprodon_pmpro_checkout_after_user_fields() {
 				</legend>
 				<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_fields' ) ); ?>">
 					<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_field pmpro_form_field-donation', 'pmpro_form_field-donation' ) ); ?>">
-						<label for="<?php echo empty( $dropdown_prices ) ? 'donation' : 'donation_dropdown'; ?>" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e( 'Donation Amount', 'pmpro-donations' ); ?></label>
+						<label for="<?php echo empty( $donfields['dropdown_prices'] ) ? 'donation' : 'donation_dropdown'; ?>" class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_label' ) ); ?>"><?php esc_html_e( 'Donation Amount', 'pmpro-donations' ); ?></label>
 							<div class="<?php echo esc_attr( pmpro_get_element_class( 'pmpro_form_fields-inline' ) ); ?>">
 							<?php
 							// check for dropdown
