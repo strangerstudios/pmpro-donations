@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-09T18:08:57+00:00\n"
-"Project-Id-Version: Paid Memberships Pro - Donations 2.4.3\n"
+"POT-Creation-Date: 2026-12-16T15:37:21+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Donations 2.4.4\n"
 "Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-donations\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -41,7 +41,7 @@ msgstr ""
 
 #: includes/admin.php:50
 #: includes/checkout.php:65
-#: includes/checkout.php:369
+#: includes/checkout.php:378
 #: includes/reports.php:489
 msgid "Donation Amount"
 msgstr ""
@@ -80,38 +80,42 @@ msgstr ""
 msgid "Enter an amount between %1$s and %2$s"
 msgstr ""
 
-#: includes/checkout.php:262
+#: includes/checkout.php:261
 msgid "Error: You tried to set the donation on a level that doesn't have donations. Please try again."
 msgstr ""
 
 #. translators: %s is the minimum accepted donation amount
-#: includes/checkout.php:273
+#: includes/checkout.php:278
 #, php-format
 msgid "The lowest accepted donation is %s. Please enter a new amount."
 msgstr ""
 
 #. translators: %s is the maximum accepted donation amount
-#: includes/checkout.php:278
+#: includes/checkout.php:283
 #, php-format
 msgid "The highest accepted donation is %s. Please enter a new amount."
 msgstr ""
 
-#: includes/checkout.php:342
-#: includes/checkout.php:343
+#: includes/checkout.php:289
+msgid "Please choose one of the available donation amounts."
+msgstr ""
+
+#: includes/checkout.php:351
+#: includes/checkout.php:352
 #: includes/common.php:30
 #: includes/common.php:37
 msgid "Donation"
 msgstr ""
 
-#: includes/checkout.php:365
+#: includes/checkout.php:374
 msgid "Membership Cost"
 msgstr ""
 
-#: includes/checkout.php:410
+#: includes/checkout.php:419
 msgid "Invoice"
 msgstr ""
 
-#: includes/checkout.php:410
+#: includes/checkout.php:419
 msgid "Donation Amount:"
 msgstr ""
 
