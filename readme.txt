@@ -3,7 +3,7 @@ Contributors: strangerstudios
 Tags: pmpro, membership, donate, donations, gifts
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 2.4.3
+Stable tag: 2.4.4
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,6 +26,10 @@ This plugin requires Paid Memberships Pro.
 Please post it in the issues section of GitHub and we'll fix it as soon as we can. Thanks for helping. https://github.com/strangerstudios/pmpro-donations/issues
 
 == Changelog ==
+= 2.4.4 - 2026-12-16 =
+* BUG FIX: The donation amount is now checked at checkout even when no donation is submitted. #107 (@dparker1005)
+* BUG FIX: Donations must now match one of the dropdown amounts when the "other" option is not offered. #107 (@dparker1005)
+
 = 2.4.3 - 2026-12-09 =
 * ENHANCEMENT: Improved screen reader labels for the donation amount dropdown and "Other" amount field at checkout. #106 (@dparker1005)
 
