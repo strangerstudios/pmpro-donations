@@ -250,39 +250,48 @@ function pmprodon_pmpro_registration_checks( $continue ) {
 	if ( $continue ) {
 		global $pmpro_currency_symbol, $pmpro_msg, $pmpro_msgt;
 
-		// was a donation passed in?
-		// phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Checkout form values; core verifies pmpro_checkout_nonce in preheaders/checkout.php before processing a submission. preg_replace() strips everything except digits and dots.
-		if ( isset( $_REQUEST['donation'] ) ) {
-			// get values
-			$level = pmpro_getLevelAtCheckout();
-			$donfields = get_option( 'pmprodon_' . $level->id );
+		// get values
+		$level     = pmpro_getLevelAtCheckout();
+		$donfields = empty( $level->id ) ? array() : get_option( 'pmprodon_' . $level->id );
 
-			// make sure this level has variable pricing
-			if ( empty( $donfields ) || empty( $donfields['donations'] ) ) {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Checkout form values; core verifies pmpro_checkout_nonce in preheaders/checkout.php before processing a submission. preg_replace() strips everything except digits and dots.
+		// make sure this level has donations
+		if ( empty( $donfields ) || empty( $donfields['donations'] ) ) {
+			if ( isset( $_REQUEST['donation'] ) ) {
 				$pmpro_msg  = __( "Error: You tried to set the donation on a level that doesn't have donations. Please try again.", 'pmpro-donations' );
 				$pmpro_msgt = 'pmpro_error';
 			}
-
-			// get price
-			$donation = sanitize_text_field( preg_replace( '/[^0-9\.]/', '', wp_unslash( $_REQUEST['donation'] ) ) );
-			// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-
-			// check that the donation falls between the min and max
-			if ( (float) $donation < 0 || ( ! empty( $donfields['min_price'] ) && (float) $donation < (float) $donfields['min_price'] ) ) {
-				/* translators: %s is the minimum accepted donation amount */
-				$pmpro_msg  = sprintf( __( 'The lowest accepted donation is %s. Please enter a new amount.', 'pmpro-donations' ), pmpro_formatPrice( $donfields['min_price'] ) );
-				$pmpro_msgt = 'pmpro_error';
-				$continue   = false;
-			} elseif ( ! empty( $donfields['max_price'] ) && (float) $donation > (float) $donfields['max_price'] ) {
-				/* translators: %s is the maximum accepted donation amount */
-				$pmpro_msg = sprintf( __( 'The highest accepted donation is %s. Please enter a new amount.', 'pmpro-donations' ), pmpro_formatPrice( $donfields['max_price'] ) );
-
-				$pmpro_msgt = 'pmpro_error';
-				$continue   = false;
-			}
-
-			// all good!
+			return $continue;
 		}
+
+		// get donation. If no donation was submitted, nothing is added to the price, so check it as 0.
+		$donation = isset( $_REQUEST['donation'] ) ? sanitize_text_field( preg_replace( '/[^0-9\.]/', '', wp_unslash( $_REQUEST['donation'] ) ) ) : 0;
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+		// get the dropdown amounts, cleaned up the same way as the submitted donation
+		$dropdown_prices  = empty( $donfields['dropdown_prices'] ) ? array() : explode( ',', str_replace( ' ', '', $donfields['dropdown_prices'] ) );
+		$dropdown_amounts = array_map( 'floatval', preg_replace( '/[^0-9\.]/', '', $dropdown_prices ) );
+
+		// check that the donation falls between the min and max
+		if ( (float) $donation < 0 || ( ! empty( $donfields['min_price'] ) && (float) $donation < (float) $donfields['min_price'] ) ) {
+			/* translators: %s is the minimum accepted donation amount */
+			$pmpro_msg  = sprintf( __( 'The lowest accepted donation is %s. Please enter a new amount.', 'pmpro-donations' ), pmpro_formatPrice( $donfields['min_price'] ) );
+			$pmpro_msgt = 'pmpro_error';
+			$continue   = false;
+		} elseif ( ! empty( $donfields['max_price'] ) && (float) $donation > (float) $donfields['max_price'] ) {
+			/* translators: %s is the maximum accepted donation amount */
+			$pmpro_msg = sprintf( __( 'The highest accepted donation is %s. Please enter a new amount.', 'pmpro-donations' ), pmpro_formatPrice( $donfields['max_price'] ) );
+
+			$pmpro_msgt = 'pmpro_error';
+			$continue   = false;
+		} elseif ( ! empty( $dropdown_prices ) && ! in_array( 'other', $dropdown_prices, true ) && ! in_array( (float) $donation, $dropdown_amounts, true ) ) {
+			// the dropdown doesn't have an "other" option, so only its amounts are accepted
+			$pmpro_msg  = __( 'Please choose one of the available donation amounts.', 'pmpro-donations' );
+			$pmpro_msgt = 'pmpro_error';
+			$continue   = false;
+		}
+
+		// all good!
 	}
 
 	return $continue;
