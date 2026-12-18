@@ -190,7 +190,7 @@ function pmprodon_get_donations( $startdate = null, $enddate = null ) {
 /**
  * Enclose a value for CSV output.
  *
- * @since TBD
+ * @since 2.4.5
  *
  * @param mixed $s The value to enclose.
  * @return string
