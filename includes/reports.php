@@ -188,6 +188,23 @@ function pmprodon_get_donations( $startdate = null, $enddate = null ) {
 }
 
 /**
+ * Enclose a value for CSV output.
+ *
+ * @since TBD
+ *
+ * @param mixed $s The value to enclose.
+ * @return string
+ */
+function pmprodon_csv_enclose( $s ) {
+	$s = (string) $s;
+	// Prefix formula-like values so spreadsheet apps don't run member-controlled data as a formula.
+	if ( ! is_numeric( $s ) && preg_match( '/^[=+\-@\t\r]/', $s ) ) {
+		$s = "'" . $s;
+	}
+	return '"' . str_replace( '"', '""', $s ) . '"';
+}
+
+/**
  * Handle CSV export of individual donation entries.
  */
 function pmprodon_donations_csv_export() {
@@ -230,17 +247,15 @@ function pmprodon_donations_csv_export() {
 	);
 
 	foreach ( $donations as $donation ) {
-		fputcsv(
-			$output,
-			array(
-				$donation->user_id,
-				$donation->user_login,
-				$donation->first_name,
-				$donation->last_name,
-				$donation->meta_value,
-				$donation->timestamp,
-			)
+		$row = array(
+			$donation->user_id,
+			$donation->user_login,
+			$donation->first_name,
+			$donation->last_name,
+			$donation->meta_value,
+			$donation->timestamp,
 		);
+		fwrite( $output, implode( ',', array_map( 'pmprodon_csv_enclose', $row ) ) . "\n" );
 	}
 
 	fclose( $output );
