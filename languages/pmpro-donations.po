@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: Paid Memberships Pro <info@paidmembershipspro.com>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T15:37:21+00:00\n"
-"Project-Id-Version: Paid Memberships Pro - Donations 2.4.4\n"
+"POT-Creation-Date: 2026-12-18T17:45:02+00:00\n"
+"Project-Id-Version: Paid Memberships Pro - Donations 2.4.5\n"
 "Report-Msgid-Bugs-To: info@paidmembershipspro.com\n"
 "X-Domain: pmpro-donations\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -22,6 +22,8 @@ msgstr ""
 #: includes/reports.php:702
 #: includes/reports.php:330
 #: includes/reports.php:705
+#: includes/reports.php:345
+#: includes/reports.php:720
 msgid "Donations"
 msgstr ""
 
@@ -318,6 +320,7 @@ msgstr ""
 #: includes/admin.php:50
 #: includes/reports.php:486
 #: includes/reports.php:489
+#: includes/reports.php:504
 msgid "Donation Amount"
 msgstr ""
 
@@ -352,6 +355,7 @@ msgstr ""
 #: includes/reports.php:559
 #: includes/reports.php:30
 #: includes/reports.php:562
+#: includes/reports.php:577
 msgid "Donations Received"
 msgstr ""
 
@@ -359,31 +363,38 @@ msgstr ""
 #: includes/reports.php:386
 #: includes/reports.php:199
 #: includes/reports.php:387
+#: includes/reports.php:216
+#: includes/reports.php:402
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
 #: includes/reports.php:202
 #: includes/reports.php:203
+#: includes/reports.php:220
 msgid "Security check failed."
 msgstr ""
 
 #: includes/reports.php:222
 #: includes/reports.php:223
+#: includes/reports.php:240
 msgid "Member ID"
 msgstr ""
 
 #: includes/reports.php:223
 #: includes/reports.php:224
+#: includes/reports.php:241
 msgid "Username"
 msgstr ""
 
 #: includes/reports.php:224
 #: includes/reports.php:225
+#: includes/reports.php:242
 msgid "First Name"
 msgstr ""
 
 #: includes/reports.php:225
 #: includes/reports.php:226
+#: includes/reports.php:243
 msgid "Last Name"
 msgstr ""
 
@@ -393,6 +404,9 @@ msgstr ""
 #: includes/reports.php:227
 #: includes/reports.php:331
 #: includes/reports.php:706
+#: includes/reports.php:244
+#: includes/reports.php:346
+#: includes/reports.php:721
 msgid "Amount"
 msgstr ""
 
@@ -400,21 +414,26 @@ msgstr ""
 #: includes/reports.php:701
 #: includes/reports.php:228
 #: includes/reports.php:704
+#: includes/reports.php:245
+#: includes/reports.php:719
 msgid "Date"
 msgstr ""
 
 #: includes/reports.php:312
 #: includes/reports.php:313
+#: includes/reports.php:328
 msgid "Today"
 msgstr ""
 
 #: includes/reports.php:313
 #: includes/reports.php:314
+#: includes/reports.php:329
 msgid "This Month"
 msgstr ""
 
 #: includes/reports.php:314
 #: includes/reports.php:315
+#: includes/reports.php:330
 msgid "This Year"
 msgstr ""
 
@@ -422,17 +441,21 @@ msgstr ""
 #: includes/reports.php:523
 #: includes/reports.php:316
 #: includes/reports.php:526
+#: includes/reports.php:331
+#: includes/reports.php:541
 msgid "All Time"
 msgstr ""
 
 #: includes/reports.php:328
 #: includes/reports.php:329
+#: includes/reports.php:344
 msgid "Period"
 msgstr ""
 
 #. translators: %s is the period label (e.g. "Today", "This Month")
 #: includes/reports.php:345
 #: includes/reports.php:346
+#: includes/reports.php:361
 #, php-format
 msgid "Toggle donations by amount for %s"
 msgstr ""
@@ -440,6 +463,7 @@ msgstr ""
 #. translators: %1$s is the donation amount, %2$s is the period label (e.g. "Today")
 #: includes/reports.php:361
 #: includes/reports.php:362
+#: includes/reports.php:377
 #, php-format
 msgid "Donations of %1$s for %2$s"
 msgstr ""
@@ -447,6 +471,7 @@ msgstr ""
 #. translators: %s is the report name
 #: includes/reports.php:374
 #: includes/reports.php:375
+#: includes/reports.php:390
 #, php-format
 msgid "View the full %s report"
 msgstr ""
@@ -454,17 +479,20 @@ msgstr ""
 #. translators: %s is the report name
 #: includes/reports.php:374
 #: includes/reports.php:375
+#: includes/reports.php:390
 msgid "Details"
 msgstr ""
 
 #: includes/reports.php:487
 #: includes/reports.php:490
+#: includes/reports.php:505
 msgid "Average Amount"
 msgstr ""
 
 #. translators: %d is the number of donations
 #: includes/reports.php:506
 #: includes/reports.php:509
+#: includes/reports.php:524
 #, php-format
 msgid "Donations: %d"
 msgstr ""
@@ -472,6 +500,7 @@ msgstr ""
 #. translators: %s is the formatted donation amount
 #: includes/reports.php:508
 #: includes/reports.php:511
+#: includes/reports.php:526
 #, php-format
 msgid "Amount: %s"
 msgstr ""
@@ -480,6 +509,8 @@ msgstr ""
 #: includes/reports.php:568
 #: includes/reports.php:532
 #: includes/reports.php:571
+#: includes/reports.php:547
+#: includes/reports.php:586
 msgid "Daily"
 msgstr ""
 
@@ -487,6 +518,8 @@ msgstr ""
 #: includes/reports.php:569
 #: includes/reports.php:533
 #: includes/reports.php:572
+#: includes/reports.php:548
+#: includes/reports.php:587
 msgid "Monthly"
 msgstr ""
 
@@ -494,6 +527,8 @@ msgstr ""
 #: includes/reports.php:570
 #: includes/reports.php:534
 #: includes/reports.php:573
+#: includes/reports.php:549
+#: includes/reports.php:588
 msgid "Annual"
 msgstr ""
 
@@ -501,6 +536,8 @@ msgstr ""
 #: includes/reports.php:571
 #: includes/reports.php:535
 #: includes/reports.php:574
+#: includes/reports.php:550
+#: includes/reports.php:589
 msgid "Last 7 Days"
 msgstr ""
 
@@ -508,6 +545,8 @@ msgstr ""
 #: includes/reports.php:572
 #: includes/reports.php:536
 #: includes/reports.php:575
+#: includes/reports.php:551
+#: includes/reports.php:590
 msgid "Last 30 Days"
 msgstr ""
 
@@ -515,17 +554,21 @@ msgstr ""
 #: includes/reports.php:573
 #: includes/reports.php:537
 #: includes/reports.php:576
+#: includes/reports.php:552
+#: includes/reports.php:591
 msgid "Last 12 Months"
 msgstr ""
 
 #: includes/reports.php:535
 #: includes/reports.php:538
+#: includes/reports.php:553
 msgid "Custom"
 msgstr ""
 
 #. translators: %1$s is the period label (e.g. "Monthly"), %2$s is the date (e.g. "2025" or "March 2025")
 #: includes/reports.php:541
 #: includes/reports.php:544
+#: includes/reports.php:559
 #, php-format
 msgid "%1$s Donations for %2$s"
 msgstr ""
@@ -533,82 +576,98 @@ msgstr ""
 #. translators: %s is the period label (e.g. "Annual")
 #: includes/reports.php:544
 #: includes/reports.php:547
+#: includes/reports.php:562
 #, php-format
 msgid "%s Donations"
 msgstr ""
 
 #: includes/reports.php:560
 #: includes/reports.php:563
+#: includes/reports.php:578
 msgid "Export to CSV"
 msgstr ""
 
 #: includes/reports.php:563
 #: includes/reports.php:566
+#: includes/reports.php:581
 msgid "Customize Report"
 msgstr ""
 
 #: includes/reports.php:565
 #: includes/reports.php:568
+#: includes/reports.php:583
 msgid "Show"
 msgstr ""
 
 #: includes/reports.php:566
 #: includes/reports.php:569
+#: includes/reports.php:584
 msgid "Select report time period"
 msgstr ""
 
 #: includes/reports.php:574
 #: includes/reports.php:577
+#: includes/reports.php:592
 msgid "Custom Range"
 msgstr ""
 
 #: includes/reports.php:577
 #: includes/reports.php:580
+#: includes/reports.php:595
 msgid "for"
 msgstr ""
 
 #: includes/reports.php:579
 #: includes/reports.php:582
+#: includes/reports.php:597
 msgid "Select report month"
 msgstr ""
 
 #: includes/reports.php:586
 #: includes/reports.php:589
+#: includes/reports.php:604
 msgid "Select report year"
 msgstr ""
 
 #: includes/reports.php:593
 #: includes/reports.php:596
+#: includes/reports.php:611
 msgid "from"
 msgstr ""
 
 #: includes/reports.php:594
 #: includes/reports.php:597
+#: includes/reports.php:612
 msgid "Start date"
 msgstr ""
 
 #: includes/reports.php:596
 #: includes/reports.php:599
+#: includes/reports.php:614
 msgid "to"
 msgstr ""
 
 #: includes/reports.php:597
 #: includes/reports.php:600
+#: includes/reports.php:615
 msgid "End date"
 msgstr ""
 
 #: includes/reports.php:602
 #: includes/reports.php:605
+#: includes/reports.php:620
 msgid "Generate Report"
 msgstr ""
 
 #: includes/reports.php:608
 #: includes/reports.php:611
+#: includes/reports.php:626
 msgid "Average line calculated using data prior to current day, month, or year."
 msgstr ""
 
 #: includes/reports.php:719
 #: includes/reports.php:722
+#: includes/reports.php:737
 msgid "Total"
 msgstr ""
 
